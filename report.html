@@ -1,112 +1,25 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ridgeline Schools Weather Network — Network Health Report</title>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ridgeline Network Health Report</title>
 <style>
-  @page { size: A4; margin: 13mm 14mm; }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0; color: #172033; background: #fff;
-    font-family: Arial, Helvetica, sans-serif; font-size: 9.2pt; line-height: 1.35;
-  }
-  .report { max-width: 900px; margin: 0 auto; }
-  .eyebrow { color: #167c80; font-size: 8pt; font-weight: 700; letter-spacing: 1.3px; }
-  h1 { font-size: 23pt; line-height: 1.08; margin: 5px 0 7px; color: #10243a; }
-  .subtitle { color: #586579; margin: 0 0 12px; font-size: 9pt; }
-  h2 { color: #10243a; font-size: 12.5pt; margin: 15px 0 6px; padding-bottom: 4px; border-bottom: 1px solid #d9e2ea; }
-  p { margin: 5px 0 7px; }
-  .metrics { display: flex; gap: 8px; margin: 10px 0 12px; }
-  .metric { flex: 1; border: 1px solid #dce5ec; border-radius: 6px; padding: 7px 9px; background: #f7fafc; }
-  .metric strong { display: block; color: #10243a; font-size: 17pt; line-height: 1.1; }
-  .metric span { color: #586579; font-size: 8pt; }
-  table { width: 100%; border-collapse: collapse; margin: 6px 0 8px; font-size: 8pt; }
-  th { background: #edf3f6; color: #24364b; text-align: left; font-weight: 700; }
-  th, td { border: 1px solid #dce4eb; padding: 4px 5px; vertical-align: top; }
-  tbody tr:nth-child(even) { background: #fafcfd; }
-  .status { font-weight: 700; white-space: nowrap; }
-  .ok { color: #176b50; }
-  .caution { color: #94600b; }
-  .investigate { color: #a33b35; }
-  .callout { border-left: 3px solid #167c80; background: #f2f8f8; padding: 7px 9px; margin: 7px 0; }
-  .callout strong { color: #10243a; }
-  .small { color: #586579; font-size: 7.7pt; }
-  .footer { border-top: 1px solid #d9e2ea; margin-top: 11px; padding-top: 6px; color: #667386; font-size: 7.5pt; }
-  ul { margin: 4px 0 7px 16px; padding: 0; }
-  li { margin: 2px 0; }
-  .nowrap { white-space: nowrap; }
-  @media print {
-    body { font-size: 8.6pt; }
-    .report { max-width: none; }
-    h2 { break-after: avoid; }
-    table, .callout, .metrics { break-inside: avoid; }
-  }
-</style>
-</head>
-<body>
-<main class="report">
-  <div class="eyebrow">AERON SYSTEMS · RIDGELINE SCHOOLS WEATHER NETWORK</div>
-  <h1>Network health report</h1>
-  <p class="subtitle">Assessment period: supplied six-week data pack · expected 10-minute logger interval · timestamps checked against GPS UTC</p>
-
-  <div class="metrics">
-    <div class="metric"><strong>8</strong><span>stations assessed</span></div>
-    <div class="metric"><strong>24</strong><span>review flags generated</span></div>
-    <div class="metric"><strong>250</strong><span>missing time intervals</span></div>
-  </div>
-
-  <h2>1. Which data should enter the spring summary?</h2>
-  <p>Do not treat the whole network as uniformly reliable. The assessment below combines automated integrity checks with maintenance context. “Suitable on automated checks” is not a guarantee that every observation is scientifically valid. Use channel-level exclusions and retain the original records for audit.</p>
-
-  <table>
-    <thead>
-      <tr>
-        <th>Station</th><th>Assessment</th><th>Rows</th><th>Missing</th><th>Duplicate rows</th><th>Out-of-range</th><th>GPS mismatch</th><th>Clock offset</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr><td><b>S01</b><br>Saddle Ridge Hut</td><td class="status ok">Suitable on automated checks</td><td>6,048</td><td>0</td><td>0</td><td>0</td><td>0.0 km</td><td>0.0 h</td></tr>
-      <tr><td><b>S02</b><br>North Mesa School</td><td class="status caution">Use with caution</td><td>6,048</td><td>0</td><td>0</td><td>0</td><td>0.0 km</td><td>0.0 h</td></tr>
-      <tr><td><b>S03</b><br>Valley Library</td><td class="status caution">Use with caution</td><td>6,048</td><td>0</td><td>0</td><td>2</td><td>0.0 km</td><td>0.0 h</td></tr>
-      <tr><td><b>S04</b><br>Foothills Community Garden</td><td class="status caution">Use with caution</td><td>6,048</td><td>0</td><td>0</td><td>0</td><td>0.0 km</td><td>0.0 h</td></tr>
-      <tr><td><b>S05</b><br>Eastside Rec Centre</td><td class="status investigate">Investigate</td><td>6,048</td><td>0</td><td>0</td><td>451</td><td>20.5 km</td><td>0.0 h</td></tr>
-      <tr><td><b>S06</b><br>South Hills Fire Station</td><td class="status investigate">Investigate</td><td>6,048</td><td>36</td><td>36</td><td>0</td><td>0.0 km</td><td>-6.0 h</td></tr>
-      <tr><td><b>S07</b><br>Riverbend Farm</td><td class="status caution">Use with caution</td><td>6,048</td><td>0</td><td>0</td><td>0</td><td>0.0 km</td><td>0.0 h</td></tr>
-      <tr><td><b>S08</b><br>Plains Grange Hall</td><td class="status investigate">Investigate</td><td>5,978</td><td>214</td><td>144</td><td>0</td><td>0.0 km</td><td>0.0 h</td></tr>
-    </tbody>
-  </table>
-
-  <p><b>Spring-summary recommendation:</b> S01 can be used subject to routine review. S02 pressure data need caution because the pressure board was replaced without calibration. Exclude the flagged S03 temperature samples. Review the flagged S04 rainfall intervals before including them. Treat S07 wind data cautiously across the anemometer replacement because comparability has not been established. Keep S05, S06 and S08 out of the relevant summary until their location, timing and completeness issues are resolved.</p>
-
-  <h2>2. Where should the technician go?</h2>
-  <div class="callout">
-    <strong>First priority: S06 – South Hills Fire Station (priority score 20.7).</strong>
-    <p>The six-hour logger/GPS UTC disagreement affects timestamp interpretation; the station also has a conflicting duplicate burst around the battery replacement/reboot and 36 missing intervals at the end of the record.</p>
-  </div>
-  <p><b>First checks during the visit:</b> compare the logger clock with an independent UTC reference and the GPS receiver; inspect the logger time-zone/RTC setting and battery backup; preserve the raw logger file and configuration; then confirm that new records arrive at the expected 10-minute interval. Do not silently shift historical timestamps until the offset and affected period are confirmed.</p>
-  <p><b>Second priority: S05 – Eastside Rec Centre (priority score 16.0).</b> Verify the physical station location against the register and investigate the 451 humidity readings outside the physical 0–100% range.</p>
-  <p class="small">Priority scores are generated by a transparent triage rule that weights clock disagreement, GPS/site mismatch, physical-range errors, duplicate rows and missing intervals. They help order inspections; they are not scientific truth scores.</p>
-
-  <h2>3. Priority flags to review</h2>
-  <p>The selected items below highlight notable channel-level problems and maintenance context. The companion <b>flags.csv</b> contains all 24 flags, exact start/end times and the full evidence notes.</p>
-  <table>
-    <thead><tr><th>Station</th><th>Channel</th><th>Start UTC</th><th>Issue</th><th>Action</th></tr></thead>
-    <tbody>
-      <tr><td>S03</td><td>temp_c</td><td class="nowrap">2025-03-05 14:20</td><td>Isolated temperature spike</td><td>exclude</td></tr>
-      <tr><td>S03</td><td>temp_c</td><td class="nowrap">2025-03-12 03:40</td><td>Out-of-range temperature reading</td><td>exclude</td></tr>
-      <tr><td>S04</td><td>rain_mm</td><td class="nowrap">2025-04-02 16:10</td><td>Exceptional 10-minute rainfall accumulation; gauge cleaned earlier that day</td><td>exclude pending review</td></tr>
-      <tr><td>S05</td><td>metadata</td><td class="nowrap">2025-03-01 00:00</td><td>GPS position 20.5 km from station register</td><td>exclude pending verification</td></tr>
-      <tr><td>S05</td><td>rh_pct</td><td class="nowrap">2025-03-07 12:10</td><td>451 humidity readings outside 0–100%</td><td>exclude affected readings</td></tr>
-      <tr><td>S06</td><td>metadata</td><td class="nowrap">2025-03-24 11:00</td><td>Logger clock is 6 hours behind GPS UTC</td><td>exclude pending correction</td></tr>
-      <tr><td>S08</td><td>metadata</td><td class="nowrap">2025-03-16 14:00</td><td>214 missing 10-minute intervals</td><td>exclude missing intervals</td></tr>
-      <tr><td>S08</td><td>metadata</td><td class="nowrap">2025-04-05 00:00</td><td>144 extra duplicate rows</td><td>exclude duplicate copies</td></tr>
-    </tbody>
-  </table>
-
-  <p class="small"><b>Interpretation:</b> “Exclude” means withhold the affected observation or interval from the relevant analysis; it does not automatically mean discard the entire station. “Keep” means preserve the observation with its maintenance context for review. No values are silently corrected or imputed. Weather extremes can be genuine and should be checked against independent observations before permanent exclusion.</p>
-
-  <div class="footer">Prepared from the supplied data pack. Automated checks use broad physical bounds, timestamp/GPS comparisons, duplicate and missing-interval checks, and station-register comparisons. Original source data should remain private and must not be committed to the public repository.</div>
-</main>
-</body>
-</html>
+@page{size:A4;margin:14mm}*{box-sizing:border-box}body{font-family:Arial,Helvetica,sans-serif;color:#17212b;margin:0;background:#fff;line-height:1.4}
+main{max-width:1000px;margin:0 auto;padding:24px}.eyebrow{letter-spacing:2px;color:#536477;font-size:11px;font-weight:bold}h1{font-size:28px;margin:6px 0}h2{font-size:16px;margin:20px 0 8px;border-bottom:1px solid #d7dee5;padding-bottom:6px}
+.sub{color:#536477;font-size:12px}.metrics{display:flex;gap:10px;margin:16px 0}.metric{flex:1;border:1px solid #d7dee5;padding:12px;border-radius:8px}.metric strong{display:block;font-size:24px}.metric span{font-size:11px;color:#536477}
+.callout{border-left:4px solid #176b87;background:#f1f7f9;padding:12px 14px;margin:12px 0}table{width:100%;border-collapse:collapse;font-size:10px}th,td{border-bottom:1px solid #e1e6eb;text-align:left;padding:7px 6px;vertical-align:top}th{background:#f3f6f8;font-size:9px;text-transform:uppercase;letter-spacing:.5px}small{color:#607080}.note{font-size:10px;color:#536477}.flags td{max-width:210px;overflow-wrap:anywhere}.pill{font-weight:bold}footer{margin-top:18px;padding-top:8px;border-top:1px solid #d7dee5;color:#657483;font-size:9px}
+@media print{main{padding:0}h2{break-after:avoid}tr{break-inside:avoid}}
+</style></head><body><main>
+<div class="eyebrow">AERON SYSTEMS · RIDGELINE SCHOOLS WEATHER NETWORK</div>
+<h1>Network health report</h1><div class="sub">Assessment period: supplied six-week data pack · 10-minute logger interval · timestamps treated as UTC</div>
+<div class="metrics"><div class="metric"><strong>8</strong><span>stations assessed</span></div><div class="metric"><strong>24</strong><span>review flags generated</span></div><div class="metric"><strong>250</strong><span>missing time intervals</span></div></div>
+<h2>1. Which data should enter the spring summary?</h2>
+<p>Do not treat the whole network as uniformly reliable. The table below separates automated integrity checks from a final scientific approval. Stations marked <b>Investigate</b> should not be used without resolving the listed issue. “Suitable on automated checks” is not a guarantee that every observation is correct.</p>
+<table><thead><tr><th>Station</th><th>Assessment</th><th>Rows</th><th>Missing intervals</th><th>Duplicate rows</th><th>Out-of-range readings</th><th>GPS vs register</th><th>Logger/GPS offset</th></tr></thead><tbody><tr><td><b>S01</b><br><small>Saddle Ridge Hut</small></td><td>Suitable on automated checks</td><td>6,048</td><td>0</td><td>0</td><td>0</td><td>0.0 km</td><td>0.0 h</td></tr><tr><td><b>S02</b><br><small>North Mesa School</small></td><td>Suitable on automated checks</td><td>6,048</td><td>0</td><td>0</td><td>0</td><td>0.0 km</td><td>0.0 h</td></tr><tr><td><b>S03</b><br><small>Valley Library</small></td><td>Use with caution</td><td>6,048</td><td>0</td><td>0</td><td>2</td><td>0.0 km</td><td>0.0 h</td></tr><tr><td><b>S04</b><br><small>Foothills Community Garden</small></td><td>Suitable on automated checks</td><td>6,048</td><td>0</td><td>0</td><td>0</td><td>0.0 km</td><td>0.0 h</td></tr><tr><td><b>S05</b><br><small>Eastside Rec Centre</small></td><td>Investigate</td><td>6,048</td><td>0</td><td>0</td><td>451</td><td>20.5 km</td><td>0.0 h</td></tr><tr><td><b>S06</b><br><small>South Hills Fire Station</small></td><td>Investigate</td><td>6,048</td><td>36</td><td>36</td><td>0</td><td>0.0 km</td><td>-6.0 h</td></tr><tr><td><b>S07</b><br><small>Riverbend Farm</small></td><td>Suitable on automated checks</td><td>6,048</td><td>0</td><td>0</td><td>0</td><td>0.0 km</td><td>0.0 h</td></tr><tr><td><b>S08</b><br><small>Plains Grange Hall</small></td><td>Investigate</td><td>5,978</td><td>214</td><td>144</td><td>0</td><td>0.0 km</td><td>0.0 h</td></tr></tbody></table>
+<h2>2. Where should the technician go?</h2>
+<div class="callout"><b>S06 – South Hills Fire Station</b> is the first station to inspect under the transparent scoring rule (score 20.7). The second-priority station is <b>S05</b> (score 16.0).<br><span class="note">Priority score weights clock disagreement (20), GPS/site mismatch (12), physical-range errors, duplicate rows and missing intervals. It is a triage aid, not a scientific truth score.</span></div>
+<p><b>First checks during the visit:</b> verify the logger clock against an independent UTC reference and the GPS receiver; inspect the logger time-zone/RTC and battery backup; preserve the raw logger file; then confirm a fresh record is written at the expected 10-minute interval. Do not silently shift historical timestamps until the offset and affected period are confirmed.</p>
+<p><b>Second priority:</b> S05 – Eastside Rec Centre. Recheck the strongest remaining site/sensor issue after the first visit.</p>
+<h2>3. Priority flags to review</h2>
+<p class="note">Selected high-priority items are shown below. The companion flags.csv contains every flag, exact end times and the full evidence note. “Exclude” means withhold the affected observation/interval pending review; “keep” preserves an unusual observation with context. No values are silently corrected.</p>
+<table class="flags"><thead><tr><th>Station</th><th>Channel</th><th>Start UTC</th><th>Issue</th><th>Action</th></tr></thead><tbody><tr><td>S03</td><td>temp_c</td><td>2025-03-05 14:20</td><td>Isolated temperature spike with immediate return</td><td>exclude</td></tr><tr><td>S03</td><td>temp_c</td><td>2025-03-12 03:40</td><td>Physically out-of-range temp_c</td><td>exclude</td></tr><tr><td>S03</td><td>temp_c</td><td>2025-03-12 03:40</td><td>Isolated temperature spike with immediate return</td><td>exclude</td></tr><tr><td>S03</td><td>temp_c</td><td>2025-04-02 22:10</td><td>Isolated temperature spike with immediate return</td><td>exclude</td></tr><tr><td>S03</td><td>temp_c</td><td>2025-04-08 09:50</td><td>Physically out-of-range temp_c</td><td>exclude</td></tr><tr><td>S03</td><td>temp_c</td><td>2025-04-08 09:50</td><td>Isolated temperature spike with immediate return</td><td>exclude</td></tr><tr><td>S04</td><td>rain_mm</td><td>2025-04-02 16:10</td><td>Exceptional 10-minute rainfall accumulation</td><td>exclude</td></tr><tr><td>S05</td><td>metadata</td><td>2025-03-01 00:00</td><td>GPS position disagrees with station register</td><td>exclude</td></tr></tbody></table>
+<footer>Prepared from the supplied data pack. Automated checks use broad physical bounds and metadata comparisons. Weather extremes may be genuine; confirm with independent observations before final exclusion. Original source data must remain private.</footer>
+</main></body></html>

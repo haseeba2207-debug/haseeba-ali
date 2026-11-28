@@ -1,6 +1,6 @@
 Haseeba Feroz Ali
-Email: REPLACE_WITH_YOUR_EMAIL
-Video: ADD_YOUR_3_MINUTE_UNLISTED_YOUTUBE_OR_DRIVE_LINK
+Email: haseeba2207@gmail.com
+Video:https://drive.google.com/drive/folders/1wlZJtKHWmZlLz4NFEARQE3WV3pSzq6s6?usp=sharing
 Run: python checker.py "C:/path/to/ridgeline_data_pack"
 
 # Aeron Systems – Weather Network Data Quality Checker

@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+.env
+.DS_Store
+# Never commit the private assignment data pack
+ridgeline_data_pack/
+ridgeline_data_pack*/
+*.zip
